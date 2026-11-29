@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediBridge AI - Breaking Language Barriers in Healthcare</title>
+
+  <meta name="description"
+    content="MediBridge AI enables bilingual clinical communication between doctors and patients using a shared interface. Supports English, Telugu, Hindi, and Kannada.">
+  <meta name="theme-color" content="#0d9488">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="logo-wrapper">
+          <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="url(#brand-grad)" />
+            <path d="M24 12V36M12 24H36" stroke="white" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M14 24C16.5 19 20 19 24 24C28 29 31.5 29 34 24" stroke="#A7F3D0" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="24" r="2.5" fill="#34D399" />
+            <circle cx="34" cy="24" r="2.5" fill="#38BDF8" />
+            <defs>
+              <linearGradient id="brand-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284C7" />
+                <stop offset="1" stop-color="#0D9488" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-name">MediBridge <span class="brand-accent">AI</span></h1>
+            <span class="badge live-badge">
+              <span class="pulse-dot"></span> Clinic Live
+            </span>
+          </div>
+          <p class="brand-tagline">Breaking Language Barriers in Healthcare</p>
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <button id="guideBtn" class="nav-btn" title="View Clinic Setup Guide" aria-label="Clinic Guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span class="nav-btn-text">Clinic Guide</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-layout">
+
+    <!-- Language Selection -->
+    <section class="language-selection-panel" aria-label="Language Configuration">
+      <div class="panel-card language-card">
+        <div class="language-controls-grid">
+
+          <div class="lang-box doctor-lang-box">
+            <div class="lang-box-header">
+              <span class="role-icon-pill doctor-pill">Doctor's Language</span>
+              <span class="lang-hint">Primary Doctor</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="doctorLangSelect" class="lang-select" aria-label="Select Doctor's Language">
+                <option value="en" selected>English (English)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="swap-action-wrapper">
+            <button id="swapLanguagesBtn" class="swap-btn" title="Swap Doctor and Patient Languages"
+              aria-label="Swap Languages">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m16 3 4 4-4 4" />
+                <path d="M20 7H4" />
+                <path d="m8 21-4-4 4-4" />
+                <path d="M4 17h16" />
+              </svg>
+            </button>
+            <span class="swap-label">Swap</span>
+          </div>
+
+          <div class="lang-box patient-lang-box">
+            <div class="lang-box-header">
+              <span class="role-icon-pill patient-pill">Patient's Language</span>
+              <span class="lang-hint">Visiting Patient</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="patientLangSelect" class="lang-select" aria-label="Select Patient's Language">
+                <option value="en">English (English)</option>
+                <option value="te" selected>Telugu (తెలుగు)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Optional Patient Name Field -->
+        <div class="patient-id-bar">
+          <div class="patient-id-group">
+            <label for="patientNameInput" class="patient-id-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Patient Name:</span>
+              <span class="optional-pill">Optional</span>
+            </label>
+            <div class="patient-id-input-wrap">
+              <input type="text" id="patientNameInput" class="patient-id-input"
+                placeholder="e.g. Ramesh Kumar (or leave blank for anonymous)" maxlength="70" autocomplete="off" spellcheck="false">
+              <button type="button" id="clearPatientNameBtn" class="clear-name-btn hidden" title="Clear patient name" aria-label="Clear patient name">&times;</button>
+            </div>
+          </div>
+          <span class="patient-privacy-hint">🔒 In-session only • Private & not stored</span>
+        </div>
+
+        <div class="language-pair-ribbon">
+          <div class="pair-status">
+            <span class="status-indicator"></span>
+            <span class="pair-title">Active Language Channel:</span>
+            <strong id="activePairText" class="pair-text">English (Doctor) ⇄ Telugu / తెలుగు (Patient)</strong>
+          </div>
+          <div class="channel-features">
+            <span class="feature-tag">✓ Bidirectional</span>
+            <span class="feature-tag">✓ Medical Lexicon</span>
+            <span class="feature-tag">✓ Shared Device</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Presets -->
+    <section class="scenarios-section" aria-label="Clinical Consultation Scenarios">
+      <div class="scenarios-container">
+        <span class="scenarios-title">⚡ Quick Clinical Presets:</span>
+        <div class="preset-chips">
+          <button class="preset-chip active" data-preset="general">
+            <span class="chip-icon">🩺</span> General Assessment
+          </button>
+          <button class="preset-chip" data-preset="fever">
+            <span class="chip-icon">🌡️</span> Fever & Headache
+          </button>
+          <button class="preset-chip" data-preset="cardio">
+            <span class="chip-icon">🫀</span> Chest & Blood Pressure
+          </button>
+          <button class="preset-chip" data-preset="dosage">
+            <span class="chip-icon">💊</span> Prescription & Dosage
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation Workspace -->
+    <section class="conversation-workspace" aria-label="Conversation History">
+
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <h2 class="workspace-title">Consultation Transcript</h2>
+          <span id="messageCounter" class="counter-badge">0 Messages</span>
+        </div>
+
+        <div class="workspace-actions">
+
+          <button id="startIntakeBtn" class="action-btn primary" type="button" title="Start AI-powered patient intake">
+            <span>🤖</span>
+            <span>Start AI Intake</span>
+          </button>
+
+          <button id="pauseAIBtn" class="action-btn warning hidden" type="button" title="Pause AI and take over conversation">
+            <span>⏸️</span>
+            <span>Pause AI (Doctor Takeover)</span>
+          </button>
+
+          <button id="resumeAIBtn" class="action-btn success hidden" type="button" title="Resume AI-assisted intake">
+            <span>▶️</span>
+            <span>Resume AI</span>
+          </button>
+
+          <span id="aiStatusBadge" class="ai-status-badge hidden" aria-live="polite">
+            <span class="status-pulse-dot"></span>
+            <span id="aiStatusText">AI Active</span>
+          </span>
+
+          <button id="generateReportBtn" class="action-btn primary" type="button"
+            title="Generate AI clinical intake report">
+
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="16" y2="17" />
+
+            </svg>
+
+            <span>Generate Clinical Report</span>
+          </button>
+
+          <button id="clearConversationBtn" class="action-btn danger" type="button"
+            title="Clear all conversation messages">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <line x1="10" y1="11" x2="10" y2="17" />
+              <line x1="14" y1="11" x2="14" y2="17" />
+            </svg>
+            <span>Clear Transcript</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div id="conversationFeed" class="conversation-feed" role="log" aria-live="polite">
+        <!-- Messages rendered dynamically -->
+      </div>
+
+    </section>
+
+    <!-- Shared Input Dock -->
+    <section class="shared-input-dock" aria-label="Shared Input Interface">
+      <div class="dock-container">
+
+        <div class="speaker-selector-bar">
+          <span class="speaker-bar-label">Current Speaker:</span>
+          <div class="speaker-toggle-group" role="radiogroup" aria-label="Select Current Speaker">
+
+            <button type="button" id="doctorSpeakerBtn" class="speaker-toggle-btn active" data-speaker="doctor"
+              role="radio" aria-checked="true">
+              <span class="speaker-badge-dot doctor-dot"></span>
+              <span class="speaker-role-label">🩺 Doctor Speaking</span>
+              <span id="doctorSpeakerLangTag" class="speaker-lang-tag">(English)</span>
+            </button>
+
+            <button type="button" id="patientSpeakerBtn" class="speaker-toggle-btn" data-speaker="patient" role="radio"
+              aria-checked="false">
+              <span class="speaker-badge-dot patient-dot"></span>
+              <span class="speaker-role-label">👤 Patient Speaking</span>
+              <span id="patientSpeakerLangTag" class="speaker-lang-tag">(Telugu)</span>
+            </button>
+
+          </div>
+        </div>
+
+        <div class="dock-interaction-center">
+
+          <!-- Shared Microphone -->
+          <div class="shared-mic-module">
+            <button type="button" id="sharedMicBtn" class="mic-trigger-btn" aria-label="Use Wispr Flow voice typing"
+              title="Click the message box and press Ctrl + Win to speak">
+
+              <div class="mic-ripple-ring ring-1"></div>
+              <div class="mic-ripple-ring ring-2"></div>
+
+              <div class="mic-inner-circle">
+                <svg class="mic-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="mic-instruction-group">
+              <div class="mic-primary-label">
+                <span id="micInstructionTitle">Tap to Speak</span>
+              </div>
+              <div class="mic-secondary-subtitle">Shared by Doctor & Patient • Auto-translates to other person</div>
+            </div>
+          </div>
+
+          <div class="input-mode-divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">OR TYPE BELOW</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <!-- Text Composer -->
+          <form id="messageForm" class="message-composer-form">
+            <div class="composer-field-wrapper">
+              <div class="composer-prefix-icon">
+                <span id="composerSpeakerIcon">🩺</span>
+              </div>
+
+              <input type="text" id="messageInput" class="composer-input"
+                placeholder="Type Doctor's message in English..." autocomplete="off"
+                aria-label="Enter message for translation">
+
+              <button type="submit" id="sendMessageBtn" class="send-submit-btn" title="Send message for translation"
+                aria-label="Send">
+                <span class="send-btn-label">Translate & Send</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="quick-phrases-tray">
+              <span class="quick-tray-label">Quick Phrases:</span>
+              <div id="quickPhrasesContainer" class="quick-phrase-pills"></div>
+            </div>
+          </form>
+
+        </div>
+
+        <footer class="dock-footer-notes">
+          <p class="advisory-text">
+            <strong>Clinical Safety Note:</strong>
+            MediBridge AI facilitates patient communication. Translations should be confirmed with clinical judgment.
+          </p>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clearModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-icon warning">!</div>
+        <h3 id="clearModalTitle" class="modal-title">Clear Consultation Transcript?</h3>
+      </div>
+      <div class="modal-body">
+        <p>This action will clear all current messages and translated responses from this session. This cannot be
+          undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelClearBtn" class="modal-btn secondary" type="button">Cancel</button>
+        <button id="confirmClearBtn" class="modal-btn danger" type="button">Yes, Clear Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Existing Microphone Modal (retained for current JavaScript compatibility) -->
+  <div id="micModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="micModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-icon teal">🎙️</div>
+        <h3 id="micModalTitle" class="modal-title">Shared Clinical Microphone</h3>
+        <button class="modal-close-x" id="closeMicModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="mic-status-banner">
+          <div class="wave-visualizer">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <div class="mic-banner-text">
+            <strong>Ready for Audio Input</strong>
+            <p id="micActiveSpeakerDesc">Listening for Doctor in English...</p>
+          </div>
+        </div>
+        <p class="demo-info-note">
+          Microphone speech recognition will be connected through the browser Speech Recognition API.
+        </p>
+        <p class="mic-helper-text">Use the microphone button to speak.</p>
+        <div id="micSampleList" class="mic-sample-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="closeMicModalBottomBtn" class="modal-btn secondary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clinic Guide Modal -->
+  <div id="guideModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-icon teal">?</div>
+        <h3 id="guideModalTitle" class="modal-title">How to Use MediBridge AI</h3>
+        <button class="modal-close-x" id="closeGuideModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-steps">
+
+          <div class="guide-step-item">
+            <div class="step-num">1</div>
+            <div class="step-desc">
+              <strong>Select Languages</strong>
+              <p>Choose the doctor's and patient's languages.</p>
+            </div>
+          </div>
+
+          <div class="guide-step-item">
+            <div class="step-num">2</div>
+            <div class="step-desc">
+              <strong>Choose Active Speaker</strong>
+              <p>Select Doctor Speaking or Patient Speaking.</p>
+            </div>
+          </div>
+
+          <div class="guide-step-item">
+            <div class="step-num">3</div>
+            <div class="step-desc">
+              <strong>Tap Mic or Type Message</strong>
+              <p>Speak or type a message to translate it.</p>
+            </div>
+          </div>
+
+          <div class="guide-step-item">
+            <div class="step-num">4</div>
+            <div class="step-desc">
+              <strong>Listen & Verify</strong>
+              <p>Listen to the translated message and confirm its meaning.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="closeGuideBottomBtn" class="modal-btn primary" type="button">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clinical Report Modal -->
+  <div id="clinicalReportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clinicalReportModalTitle">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <div class="modal-icon teal">📋</div>
+        <div class="modal-title-wrap">
+          <h3 id="clinicalReportModalTitle" class="modal-title">Clinical Intake Report</h3>
+          <p class="modal-subtitle">AI-assisted structured intake summary for doctor verification</p>
+        </div>
+        <button class="modal-close-x" id="closeReportModalBtn" type="button" aria-label="Close report">&times;</button>
+      </div>
+
+      <div class="modal-body report-modal-body">
+
+        <!-- Loading State -->
+        <div id="reportLoadingIndicator" class="report-loading-container hidden">
+          <div class="report-spinner" aria-hidden="true"></div>
+          <h4 class="loading-title">Analyzing Consultation Transcript...</h4>
+          <p class="loading-sub">Gemini is synthesizing symptoms, duration, severity, and medical history into a structured clinical report in English.</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="reportErrorMessage" class="report-error-card hidden">
+          <div class="error-icon-box">⚠️</div>
+          <div class="error-text-box">
+            <h4 class="error-heading">Report Generation Failed</h4>
+            <p id="reportErrorText" class="error-desc">An error occurred while connecting to the report generation service.</p>
+          </div>
+          <button id="retryReportBtn" class="action-btn secondary error-retry-btn" type="button">Try Again</button>
+        </div>
+
+        <!-- Report Content Container -->
+        <div id="clinicalReportContainer" class="clinical-report-box hidden">
+
+          <!-- Report Metadata Bar -->
+          <div class="report-meta-bar">
+            <div class="meta-item patient-meta-item" id="reportPatientMetaGroup">
+              <label for="reportPatientNameInput" class="meta-label">Patient Name (Editable):</label>
+              <div class="meta-patient-input-wrap">
+                <input type="text" id="reportPatientNameInput" class="report-patient-input"
+                  placeholder="None specified (Click to add name)" maxlength="70" autocomplete="off" spellcheck="false">
+                <span class="meta-edit-hint" title="You can edit the patient name here">✏️</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Date & Time:</span>
+              <span id="reportGeneratedDate" class="meta-val">--</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Consultation Channel:</span>
+              <span id="reportLanguagePair" class="meta-val">--</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Analyzed Messages:</span>
+              <span id="reportMessageCount" class="meta-val">0</span>
+            </div>
+          </div>
+
+          <!-- Doctor Edit Bar -->
+          <div class="report-edit-bar">
+            <div class="edit-bar-tag">
+              <span class="edit-tag-icon">✏️</span>
+              <span><strong>Doctor Edit Mode:</strong> You can edit the patient name above and click anywhere in the report below to modify symptoms, history, or notes before saving.</span>
+            </div>
+            <button type="button" id="resetReportEditsBtn" class="reset-edits-btn" title="Reset all changes back to original AI intake report">
+              <span>↺</span> Reset to AI Original
+            </button>
+          </div>
+
+          <!-- Structured Report Body (Editable) -->
+          <div id="clinicalReportContent" class="clinical-report-content" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Editable clinical intake report body"></div>
+
+          <div class="report-verification-control">
+            <label for="reportVerificationCheckbox">
+              <input type="checkbox" id="reportVerificationCheckbox" class="report-verification-checkbox">
+              <span>I have reviewed and verified this clinical report.</span>
+            </label>
+          </div>
+
+          <!-- Required Doctor Verification Notice -->
+          <div class="report-disclaimer-box" role="note">
+            <div class="disclaimer-header">
+              <span class="disclaimer-icon">⚕️</span>
+              <span class="disclaimer-title">Pending Doctor Verification</span>
+            </div>
+            <p class="disclaimer-text">
+              <strong>Notice to Attending Physician:</strong> This report is an AI-generated synthesis based on unverified patient statements during bilingual intake. <strong>It does not constitute a clinical diagnosis, medical opinion, or prescription.</strong> All findings, symptoms, and proposed missing questions must be directly verified by a licensed healthcare professional before initiating clinical interventions.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer report-modal-footer">
+        <div class="report-footer-actions">
+          <button id="downloadPdfBtn" class="modal-btn primary" type="button" title="Download report as PDF document">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download PDF</span>
+          </button>
+          <button id="printReportBtn" class="modal-btn secondary" type="button" title="Print report or save via browser print dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Print Report</span>
+          </button>
+          <button id="closeReportBottomBtn" class="modal-btn secondary" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Libraries -->
+  <script src="html2pdf.bundle.min.js"></script>
+  <script src="report-verification.js"></script>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
